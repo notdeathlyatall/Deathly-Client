@@ -14,7 +14,7 @@ public class MinecraftMixin {
 	@Inject(method = "tick", at = @At("HEAD"))
 	private void deathly$tick(CallbackInfo ci) {
 		Minecraft mc = Minecraft.getInstance();
-		boolean raw = mc.player != null && com.mojang.blaze3d.platform.InputConstants.isKeyDown(mc.getWindow().getWindow(), com.mojang.blaze3d.platform.InputConstants.KEY_LALT);
+		boolean raw = mc.player != null && com.mojang.blaze3d.platform.InputConstants.isKeyDown(mc.getWindow().getWindow(), com.mojang.blaze3d.platform.InputConstants.KEY_RALT);
 		if (raw && !deathly$wasDown && mc.screen == null) mc.setScreen(new DeathlyClientGui());
 		deathly$wasDown = raw;
 	}

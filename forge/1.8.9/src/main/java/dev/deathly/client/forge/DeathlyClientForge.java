@@ -25,7 +25,7 @@ public class DeathlyClientForge {
 	@Mod.EventHandler
 	public void init(FMLInitializationEvent event) {
 		if (event.getSide() == Side.CLIENT) {
-			openGui = new KeyBinding("key.deathly_client.open", Keyboard.KEY_LMENU, "key.categories.deathly_client");
+			openGui = new KeyBinding("key.deathly_client.open", Keyboard.KEY_RMENU, "key.categories.deathly_client");
 			ClientRegistry.registerKeyBinding(openGui);
 			MinecraftForge.EVENT_BUS.register(this);
 		}

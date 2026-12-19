@@ -15,7 +15,7 @@ public class MinecraftMixin {
 	@Inject(method = "tick", at = @At("HEAD"))
 	private void deathly$tick(CallbackInfo ci) {
 		Minecraft mc = Minecraft.getInstance();
-		boolean raw = mc.player != null && Keyboard.isKeyDown(Keyboard.KEY_LMENU);
+		boolean raw = mc.player != null && Keyboard.isKeyDown(Keyboard.KEY_RMENU);
 		if (raw && !deathly$wasDown && mc.screen == null) mc.openScreen(new DeathlyClientGui());
 		deathly$wasDown = raw;
 	}
