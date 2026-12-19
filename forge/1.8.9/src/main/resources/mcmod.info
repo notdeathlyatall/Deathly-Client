@@ -1,0 +1,16 @@
+[
+{
+	"modid": "deathly_client",
+	"name": "Deathly Client",
+	"description": "Deathly Client template mod for Minecraft 1.8.9 (Forge).",
+	"version": "${version}",
+	"mcversion": "1.8.9",
+	"url": "",
+	"updateUrl": "",
+	"authorList": [],
+	"credits": "",
+	"logoFile": "",
+	"screenshots": [],
+	"dependencies": []
+}
+]

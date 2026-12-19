@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deathly Client</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desktop: #171527;
+    --app: #090A19;
+    --sidebar: #101226;
+    --sidebar-border: #252740;
+    --content: #0B0D20;
+    --card: #111429;
+    --card-border: #252944;
+    --primary: #F0EFFA;
+    --secondary: #9292AA;
+    --muted: #777B95;
+    --accent: #9573FF;
+    --selected: #29234F;
+    --category: #171A31;
+    --sans: 'Inter', 'Manrope', 'Geist', -apple-system, 'Segoe UI', sans-serif;
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--desktop);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    color: var(--primary);
+    user-select: none;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(130, 96, 255, 0.09), rgba(130, 96, 255, 0.02) 55%, transparent 75%);
+    pointer-events: none;
+  }
+
+  /* ---------- Application window ---------- */
+  .window {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(915px, calc(100vw - 38px));
+    height: min(580px, calc(100vh - 28px));
+    background: var(--app);
+    border: 1px solid rgba(115, 107, 180, 0.12);
+    border-radius: 22px;
+    box-shadow:
+      0 30px 80px rgba(4, 3, 16, 0.65),
+      0 6px 24px rgba(0, 0, 0, 0.45),
+      0 0 70px rgba(120, 90, 255, 0.07);
+    overflow: hidden;
+    cursor: default;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    bottom: 10px;
+    width: 195px;
+    background: var(--sidebar);
+    border: 1px solid var(--sidebar-border);
+    border-radius: 15px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-left: 2px;
+  }
+
+  .brand .crown {
+    width: 14px;
+    height: 14px;
+    color: #A68BFF;
+    flex: none;
+    filter: drop-shadow(0 0 4px rgba(150, 115, 255, 0.35));
+  }
+
+  .brand-name {
+    font-family: var(--serif);
+    font-width: 700;
+    font-size: 15px;
+    font-weight: 700;
+    color: #F0EDF9;
+    letter-spacing: 0.1px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .brand-name em { font-style: italic; }
+
+  .brand-release {
+    margin-left: 23px;
+    margin-top: 4px;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #77748F;
+    line-height: 1;
+  }
+
+  .nav-heading {
+    margin-top: 23px;
+    margin-bottom: 8px;
+    padding-left: 9px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #777B95;
+    line-height: 1;
+  }
+
+  .nav { display: flex; flex-direction: column; gap: 3px; }
+
+  .nav-item {
+    height: 33px;
+    padding: 0 9px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #A1A2B6;
+    background: transparent;
+    border: none;
+    font-family: var(--sans);
+    text-align: left;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease;
+  }
+
+  .nav-item svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    color: #9295AD;
+    transition: color 140ms ease;
+  }
+
+  .nav-item .count {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 500;
+    color: #74768C;
+    transition: color 140ms ease;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.035);
+    color: #C9C8DB;
+  }
+
+  .nav-item:hover svg { color: #B4B6CB; }
+
+  .nav-item.selected {
+    background: var(--selected);
+    color: #F1EDFF;
+    box-shadow:
+      inset 0 0 0 1px rgba(166, 139, 255, 0.18),
+      0 0 14px rgba(149, 115, 255, 0.10);
+  }
+
+  .nav-item.selected svg { color: #A68BFF; }
+  .nav-item.selected .count { color: #B5A6F7; }
+  .nav-item.selected:hover { background: var(--selected); color: #F1EDFF; }
+
+  .divider {
+    height: 1px;
+    margin: 17px 4px;
+    background: rgba(133, 126, 175, 0.14);
+    flex: none;
+  }
+
+  /* ---------- Main content ---------- */
+  .content {
+    position: absolute;
+    left: 205px;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--content);
+    padding: 18px 14px 0 14px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex: none;
+  }
+
+  .head-left { min-width: 0; }
+
+  .page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .page-title em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 21px;
+    color: #B8B0FF;
+    margin-right: 1px;
+  }
+
+  .page-sub {
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--secondary);
+    line-height: 1.3;
+  }
+
+  .category {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 5px 12px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #C0BDD7;
+    background: var(--category);
+    border-radius: 12px;
+    line-height: 1.35;
+  }
+
+  .head-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: none;
+  }
+
+  .search {
+    width: min(260px, 36vw);
+    height: 33px;
+    background: #0C0E20;
+    border: 1px solid #272A43;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .search svg {
+    width: 13px;
+    height: 13px;
+    color: #9294AD;
+    flex: none;
+  }
+
+  .search input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--sans);
+    font-size: 10px;
+    color: #E8E6F7;
+    user-select: text;
+  }
+
+  .search input::placeholder { color: #85869C; }
+  .search:focus-within { border-color: #3B4066; box-shadow: 0 0 0 2px rgba(149, 115, 255, 0.08); }
+
+  .views {
+    margin-top: 10px;
+    display: flex;
+    gap: 4px;
+  }
+
+  .view-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #6C6E88;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, opacity 140ms ease;
+  }
+
+  .view-btn svg { width: 13px; height: 13px; }
+  .view-btn.active { color: #D4D1E8; background: rgba(255, 255, 255, 0.035); }
+  .view-btn:hover { background: rgba(255, 255, 255, 0.055); color: #C9C7DC; }
+
+  /* ---------- Module list ---------- */
+  .list {
+    margin-top: 18px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .list::-webkit-scrollbar { display: none; }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: 58px;
+    margin-bottom: 13px;
+    padding: 0 14px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 150ms ease, background 150ms ease;
+  }
+
+  .card:last-child { margin-bottom: 0; }
+
+  .card:hover {
+    border-color: #30355A;
+    background: #13162C;
+  }
+
+  .card-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: -0.05px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-desc {
+    margin-top: 3px;
+    font-size: 9px;
+    font-weight: 400;
+    color: #8588A3;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chevron {
+    width: 13px;
+    height: 13px;
+    color: #9B9BB4;
+    flex: none;
+    margin-left: 3px;
+  }
+
+  .toggle {
+    position: relative;
+    width: 32px;
+    height: 19px;
+    border-radius: 10px;
+    background: #23263F;
+    box-shadow: inset 0 0 0 1px rgba(120, 125, 170, 0.28);
+    flex: none;
+    margin-left: 3px;
+    transition: background 180ms ease, box-shadow 180ms ease;
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: left 180ms ease;
+  }
+
+  .toggle.on {
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(149, 115, 255, 0.42);
+  }
+
+  .toggle.on::after { left: 15px; }
+
+  .card.on {
+    background: #121530;
+    border-color: #2B2E5E;
+  }
+
+  .card.on::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 9px;
+    bottom: 9px;
+    width: 2px;
+    border-radius: 2px;
+    background: #9B76FF;
+    box-shadow: 0 0 8px rgba(155, 118, 255, 0.65);
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 760px) {
+    .sidebar { width: 170px; }
+    .content { left: 180px; padding: 12px 10px 0 10px; }
+    .search { width: min(200px, 30vw); }
+    .page-title { font-size: 18px; }
+    .page-title em { font-size: 19px; }
+    .card { padding: 0 12px; gap: 10px; }
+  }
+
+  @media (max-width: 620px) {
+    .sidebar { width: 152px; padding: 12px 10px; }
+    .content { left: 162px; padding: 10px 8px 0 8px; }
+    .brand-name { font-size: 13px; }
+    .search { width: 140px; }
+    .card { height: 54px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="window" id="window">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/>
+        <path d="M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="brand-name">Deathly <em>Client</em></span>
+    </div>
+    <div class="brand-release">RELEASE</div>
+
+    <div class="nav-heading">MODULES</div>
+
+    <nav class="nav">
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
+          <line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/>
+          <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 10"/>
+          <line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/>
+        </svg>
+        <span>Combat</span>
+        <span class="count">35</span>
+      </button>
+
+      <button class="nav-item selected" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/>
+          <path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>
+        </svg>
+        <span>Mace</span>
+        <span class="count">12</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <span>Misc</span>
+        <span class="count">25</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="15" cy="4" r="2"/>
+          <path d="M14 8l-4.5 2 3 3.5-1.5 5.5"/>
+          <path d="M14 8l3.5 1.5 1 4-2.5 1.5"/>
+          <path d="M8 21l3-5.5"/>
+        </svg>
+        <span>Movement</span>
+        <span class="count">11</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21L17.5 6.5"/>
+          <path d="M17 3l4 4-4.5 1.5L15 5z"/>
+        </svg>
+        <span>Spear</span>
+        <span class="count">4</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.06 12.35a1 1 0 0 1 0-.7C3.42 8.6 7.22 7 12 7s8.58 1.6 9.94 4.65a1 1 0 0 1 0 .7C20.58 15.4 16.78 17 12 17s-8.58-1.6-9.94-4.65Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Visual</span>
+        <span class="count">24</span>
+      </button>
+    </nav>
+
+    <div class="divider"></div>
+
+    <div class="nav-heading">GENERAL</div>
+
+    <nav class="nav">
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/>
+          <line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/>
+          <line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/>
+          <line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+        </svg>
+        <span>Theme</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+        </svg>
+        <span>Configs</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Socials</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="16" x="2" y="4" rx="2"/>
+          <path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/>
+          <path d="M6 12h.01"/><path d="M10 12h.01"/><path d="M14 12h.01"/><path d="M18 12h.01"/>
+          <path d="M8 16h8"/>
+        </svg>
+        <span>Keybinds</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ===== Main content ===== -->
+  <main class="content">
+    <header class="header">
+      <div class="head-left">
+        <h1 class="page-title"><em>Mace</em> Modules</h1>
+        <p class="page-sub">12 modules &middot; 2 enabled</p>
+        <div class="category">Gamemodes</div>
+      </div>
+
+      <div class="head-right">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" placeholder="Search modules" aria-label="Search modules">
+        </div>
+        <div class="views">
+          <button class="view-btn active" type="button" aria-label="List view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/>
+              <line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>
+            </svg>
+          </button>
+          <button class="view-btn" type="button" aria-label="Grid view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="list" id="list">
+      <div class="card">
+        <div class="card-text">
+          <div class="card-title">Elytra Wind Charge</div>
+          <div class="card-desc">Goes on elytra and windcharges underneath you when you approach the ground to go up rapidly.</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <div class="toggle"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-text">
+          <div class="card-title">Key Wind Charge</div>
+          <div class="card-desc">Throws a windcharge upon enabling</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <div class="toggle"></div>
+      </div>
+
+      <div class="card on">
+        <div class="card-text">
+          <div class="card-title">Mace Pot</div>
+          <div class="card-desc">Throws speed and strength pots from your inventory when needed</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <div class="toggle on"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-text">
+          <div class="card-title">Mace Prediction</div>
+          <div class="card-desc">Shows your opponents reach and predicts their falling/flying path when macing</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <div class="toggle"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-text">
+          <div class="card-title">Pearl Wind Charge</div>
+          <div class="card-desc">Throws a pearl and instantly windcharge when the pearl lands</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <div class="toggle"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-text">
+          <div class="card-title">Shield Drain</div>
+          <div class="card-desc">Repeatedly hits a target's shield to drain its durability during mace combat</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <div class="toggle"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-text">
+          <div class="card-title">Short Wind Charge</div>
+          <div class="card-desc"></div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <div class="toggle"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var win = document.getElementById('window');
+    var drag = null;
+
+    function clampPosition(left, top) {
+      var maxLeft = window.innerWidth - win.offsetWidth;
+      var maxTop = window.innerHeight - win.offsetHeight;
+      return {
+        left: Math.min(Math.max(0, left), Math.max(0, maxLeft)),
+        top: Math.min(Math.max(0, top), Math.max(0, maxTop))
+      };
+    }
+
+    win.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      // Interactive controls and cards never start a drag.
+      if (e.target.closest('input, button, .search, .toggle, .card, .nav-item')) return;
+
+      var rect = win.getBoundingClientRect();
+      drag = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
+      win.style.transform = 'none';
+      win.style.left = rect.left + 'px';
+      win.style.top = rect.top + 'px';
+      win.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    win.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var pos = clampPosition(e.clientX - drag.dx, e.clientY - drag.dy);
+      win.style.left = pos.left + 'px';
+      win.style.top = pos.top + 'px';
+    });
+
+    function endDrag() { drag = null; }
+    win.addEventListener('pointerup', endDrag);
+    win.addEventListener('pointercancel', endDrag);
+
+    // Keep the window inside the viewport after a resize.
+    window.addEventListener('resize', function () {
+      if (win.style.transform === 'none') {
+        var rect = win.getBoundingClientRect();
+        var pos = clampPosition(rect.left, rect.top);
+        win.style.left = pos.left + 'px';
+        win.style.top = pos.top + 'px';
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# gradle
+.gradle/
+build/
+out/
+
+# tooling (local JDK/Gradle)
+.tooling/
+
+# ide
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# minecraft run dirs
+run/
+runs/
+
+# macos
+.DS_Store

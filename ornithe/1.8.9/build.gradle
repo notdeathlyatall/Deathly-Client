@@ -1,0 +1,30 @@
+plugins {
+	id 'fabric-loom' version '1.20.1'
+	id 'ploceus' version '1.20.1'
+}
+
+ploceus {
+	setIntermediaryGeneration(2)
+}
+
+base {
+	archivesName = "${project.archives_base_name}-ornithe-1.8.9"
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:1.8.9"
+	mappings ploceus.featherMappings(project.feather_build)
+	modImplementation "net.fabricmc:fabric-loader:0.19.5"
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') {
+		expand 'version': project.version
+	}
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_1_8
+	targetCompatibility = JavaVersion.VERSION_1_8
+}

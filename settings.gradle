@@ -1,0 +1,37 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		maven {
+			name = 'Ornithe Releases'
+			url = 'https://maven.ornithemc.net/releases'
+		}
+		maven {
+			name = 'Ornithe Snapshots'
+			url = 'https://maven.ornithemc.net/snapshots'
+		}
+		maven {
+			name = 'Wagyourtail'
+			url = 'https://maven.wagyourtail.xyz/releases'
+		}
+		maven {
+			name = 'Wagyourtail Snapshots'
+			url = 'https://maven.wagyourtail.xyz/snapshots'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'deathly-client'
+
+include ':fabric:1.21.1'
+include ':fabric:1.21.11'
+include ':fabric:26.1.2'
+include ':fabric:26.2'
+include ':fabric:26.3'
+include ':fabric:26.4.1'
+include ':ornithe:1.8.9'
+include ':forge:1.8.9'

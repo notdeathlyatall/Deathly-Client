@@ -1,0 +1,45 @@
+plugins {
+	id 'xyz.wagyourtail.unimined' version '2.1.1'
+}
+
+base {
+	archivesName = "${project.archives_base_name}-forge-1.8.9"
+}
+
+repositories {
+	mavenCentral()
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Minecraft Forge'
+				url = 'https://maven.minecraftforge.net/'
+				metadataSources {
+					mavenPom()
+					artifact()
+				}
+			}
+		}
+		filter {
+			// skip unimined's dead liteloader mirror for these groups
+			includeGroupByRegex 'de\\.oceanlabs\\.mcp'
+			includeGroupByRegex 'net\\.minecraftforge'
+		}
+	}
+}
+
+unimined {
+	minecraft {
+		version.set('1.8.9')
+
+		forge(project.forge_version)
+
+		mappings {
+			searge()
+		}
+	}
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_1_8
+	targetCompatibility = JavaVersion.VERSION_1_8
+}

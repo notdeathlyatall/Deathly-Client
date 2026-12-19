@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "deathly-client",
+	"version": "${version}",
+	"name": "Deathly Client",
+	"description": "Deathly Client template mod for Minecraft 26.2 (Fabric).",
+	"authors": [],
+	"license": "GPL-3.0-or-later",
+	"environment": "*",
+	"mixins": [
+		"deathly-client.mixins.json"
+	]
+}
