@@ -34,17 +34,17 @@ The release is tagged `0.22.9` and every jar carries that version in its name. E
 
 ## The GUI
 
-Press **Right Shift** in game to open or close the Deathly Client window (Forge: you can change the key in Controls).
+Press **Left Alt** in game to open the Deathly Client window (Forge: you can change the key in Controls).
 
-The window has:
+The window is a direct port of `gui/index.html`:
 
-- Sidebar: Mace, Combat, Settings, Theme, Configs, Keybinds.
-- Mace page: 7 visual module cards (Mace Pot shows as enabled).
+- Sidebar: Combat, Mace, Misc, Movement, Spear, Visual, Settings, Theme, Configs, Socials, Keybinds.
+- Mace page: 7 visual module cards (Mace Pot shows as enabled), last card cut at the window edge.
 - Combat page: empty module list.
 - Drag the window by its header or by empty sidebar space.
 - Close with `Esc`.
 
-The screen uses only colored rectangles and the vanilla font. It adds no textures, no libraries and no background work.
+Text uses the same fonts as the web page: Inter and Playfair Display (subset files in `gui/font/`, under the SIL Open Font License). Modern versions load them as Minecraft font resources. The 1.8.9 versions draw text from a small pre-rendered font atlas in `gui/atlas/`. The rest is still colored rectangles; no libraries and no background work.
 
 ## Servers kick me for using the mod!
 
@@ -57,4 +57,4 @@ If a server kicks you for using the mod, use [Exploit Preventer](https://modrint
 
 ## License
 
-GPL-3.0 — see [LICENSE](LICENSE).
+GPL-3.0 — see [LICENSE](LICENSE). Bundled fonts (Inter, Playfair Display) are under the SIL Open Font License; see `gui/font/OFL-Inter.txt` and `gui/font/OFL-PlayfairDisplay.txt`.

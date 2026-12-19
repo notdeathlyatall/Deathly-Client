@@ -13,7 +13,7 @@ import org.lwjgl.input.Keyboard;
 
 /**
  * Deathly Client mod entry. The only feature is the visual GUI screen,
- * opened with Right Shift. The GUI has no modules and no gameplay logic.
+ * opened with Alt. The GUI has no modules and no gameplay logic.
  */
 @Mod(modid = "deathly_client", name = "Deathly Client", version = DeathlyClientForge.VERSION, clientSideOnly = true)
 public class DeathlyClientForge {
@@ -25,7 +25,7 @@ public class DeathlyClientForge {
 	@Mod.EventHandler
 	public void init(FMLInitializationEvent event) {
 		if (event.getSide() == Side.CLIENT) {
-			openGui = new KeyBinding("key.deathly_client.open", Keyboard.KEY_RSHIFT, "key.categories.deathly_client");
+			openGui = new KeyBinding("key.deathly_client.open", Keyboard.KEY_LMENU, "key.categories.deathly_client");
 			ClientRegistry.registerKeyBinding(openGui);
 			MinecraftForge.EVENT_BUS.register(this);
 		}

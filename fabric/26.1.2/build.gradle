@@ -17,6 +17,11 @@ processResources {
 	filesMatching('fabric.mod.json') {
 		expand 'version': project.version
 	}
+	from(rootProject.file('gui/font')) {
+		include '*.ttf'
+		include '*.json'
+		into 'assets/deathly_client/font'
+	}
 }
 
 java {

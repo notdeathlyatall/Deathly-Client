@@ -39,6 +39,17 @@ unimined {
 	}
 }
 
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('mcmod.info') {
+		expand 'version': project.version
+	}
+	from(rootProject.file('gui/atlas')) {
+		include 'deathly_atlas.png'
+		into 'assets/deathly_client/textures/gui'
+	}
+}
+
 java {
 	sourceCompatibility = JavaVersion.VERSION_1_8
 	targetCompatibility = JavaVersion.VERSION_1_8

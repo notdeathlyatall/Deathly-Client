@@ -22,6 +22,10 @@ processResources {
 	filesMatching('fabric.mod.json') {
 		expand 'version': project.version
 	}
+	from(rootProject.file('gui/atlas')) {
+		include 'deathly_atlas.png'
+		into 'assets/deathly_client/textures/gui'
+	}
 }
 
 java {
