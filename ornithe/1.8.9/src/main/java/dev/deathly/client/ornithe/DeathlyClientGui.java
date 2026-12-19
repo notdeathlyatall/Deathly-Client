@@ -62,16 +62,16 @@ public class DeathlyClientGui extends Screen {
 	private static final int C_BUTTON_BG = 0xFF141528;
 	private static final int C_BUTTON_HOVER = 0xFF181A2C;
 
-	private static final int WIN_W = 915, WIN_H = 580;
-	private static final int NAV_X = 25, NAV_W = 165, NAV_H = 33;
-	private static final int[] NAV_Y = {92, 128, 164, 200, 236, 272, 357, 393, 429, 465, 501};
+	private static final int WIN_W = 800, WIN_H = 506;
+	private static final int NAV_X = 22, NAV_W = 144, NAV_H = 29;
+	private static final int[] NAV_Y = {80, 112, 143, 175, 206, 238, 312, 343, 375, 406, 438};
 	private static final String[] NAV = {
 		"Combat", "Mace", "Misc", "Movement", "Spear", "Visual",
 		"Settings", "Theme", "Configs", "Socials", "Keybinds"
 	};
 	private static final String[] NAV_COUNT = {"35", "12", "25", "11", "4", "24", null, null, null, null, null};
 	private static final int COMBAT_PAGE = 0, MACE_PAGE = 1, LAST_MODULE_ROW = 5;
-	private static final int LIST_DIVIDER_Y = 322, GENERAL_HEADING_Y = 340;
+	private static final int LIST_DIVIDER_Y = 282, GENERAL_HEADING_Y = 297;
 	private static final String[] CARD_TITLE = {
 		"Elytra Wind Charge", "Key Wind Charge", "Mace Pot", "Mace Prediction",
 		"Pearl Wind Charge", "Shield Drain", "Short Wind Charge"
@@ -85,9 +85,9 @@ public class DeathlyClientGui extends Screen {
 		"Repeatedly hits a target's shield to drain its durability during mace combat",
 		""
 	};
-	private static final int CARD_X = 219, CARD_W = 681, CARD_H = 58, CARD_GAP = 13, LIST_Y = 115;
-	private static final int SEARCH_X = 640, SEARCH_Y = 18, SEARCH_W = 260, SEARCH_H = 33;
-	private static final int VIEW_X1 = 848, VIEW_X2 = 876, VIEW_Y = 61;
+	private static final int CARD_X = 191, CARD_W = 596, CARD_H = 50, CARD_GAP = 11, LIST_Y = 101;
+	private static final int SEARCH_X = 560, SEARCH_Y = 16, SEARCH_W = 227, SEARCH_H = 29;
+	private static final int VIEW_X1 = 735, VIEW_X2 = 763, VIEW_Y = 53;
 
 
 	private int page = MACE_PAGE;
@@ -430,17 +430,17 @@ public class DeathlyClientGui extends Screen {
 		rr( 0, 0, WIN_W, WIN_H, 22, C_APP_BORDER);
 		rr( 1, 1, WIN_W - 2, WIN_H - 2, 21, C_APP);
 		// main content (right corners follow the window radius)
-		rrRight( 205, 1, WIN_W - 206, WIN_H - 2, 21, C_CONTENT);
+		rrRight( 180, 1, WIN_W - 181, WIN_H - 2, 21, C_CONTENT);
 		// sidebar
-		panel( 10, 10, 195, 560, 15, C_SIDEBAR, C_SIDEBAR_BORDER);
+		panel(10, 10, 170, WIN_H - 20, 15, C_SIDEBAR, C_SIDEBAR_BORDER);
 
 		// brand
 		crown( 27, 25, C_SEL_ICON);
-		spr(DeathlyAtlas.SPR_BRAND, 48, 25);
-		spr(DeathlyAtlas.SPR_RELEASE, 48, 44);
+		spr(DeathlyAtlas.SPR_BRAND, 42, 22);
+		spr(DeathlyAtlas.SPR_RELEASE, 42, 38);
 
 		// navigation
-		spr(DeathlyAtlas.SPR_H_MODULES, 34, 75);
+		spr(DeathlyAtlas.SPR_H_MODULES, 30, 65);
 		for (int i = 0; i < NAV.length; i++) {
 			int y = NAV_Y[i];
 			boolean sel = i == page;
@@ -454,33 +454,33 @@ public class DeathlyClientGui extends Screen {
 				rr( NAV_X, y, NAV_W, NAV_H, 8, C_NAV_HOVER);
 			}
 			icon( i, NAV_X + 9, y + 10, sel ? C_SEL_ICON : (hov ? C_NAV_HOVER_ICON : C_NAV_ICON), bg);
-			spr(DeathlyAtlas.SPR_NAV_0_N + i * 3 + (sel ? 2 : (hov ? 1 : 0)), 57, y + 10);
+			spr(DeathlyAtlas.SPR_NAV_0_N + i * 3 + (sel ? 2 : (hov ? 1 : 0)), 50, y + 9);
 			if (i < 6) {
-				sprRight((sel ? DeathlyAtlas.SPR_CNT_0_S : DeathlyAtlas.SPR_CNT_0_N) + i * 2, 181, y + 10);
+				sprRight((sel ? DeathlyAtlas.SPR_CNT_0_S : DeathlyAtlas.SPR_CNT_0_N) + i * 2, 157, y + 9);
 			}
 			if (i == LAST_MODULE_ROW) {
-				rect( 29, LIST_DIVIDER_Y, 186, LIST_DIVIDER_Y + 1, C_DIVIDER);
-				spr(DeathlyAtlas.SPR_H_GENERAL, 34, GENERAL_HEADING_Y);
+				rect(25, LIST_DIVIDER_Y, 163, LIST_DIVIDER_Y + 1, C_DIVIDER);
+				spr(DeathlyAtlas.SPR_H_GENERAL, 30, GENERAL_HEADING_Y);
 			}
 		}
 
 		// header
 		if (page == MACE_PAGE) {
-			spr(DeathlyAtlas.SPR_TITLE_MACE, 219, 18);
-			spr(DeathlyAtlas.SPR_SUB_MACE, 219, 47);
+			spr(DeathlyAtlas.SPR_TITLE_MACE, 191, 16);
+			spr(DeathlyAtlas.SPR_SUB_MACE, 191, 41);
 			pill();
 		} else if (page == COMBAT_PAGE) {
-			spr(DeathlyAtlas.SPR_TITLE_COMBAT, 219, 18);
-			spr(DeathlyAtlas.SPR_SUB_COMBAT, 219, 47);
+			spr(DeathlyAtlas.SPR_TITLE_COMBAT, 191, 16);
+			spr(DeathlyAtlas.SPR_SUB_COMBAT, 191, 41);
 			pill();
 		} else {
-			spr(pageTitle(page), 219, 18);
+			spr(pageTitle(page), 191, 16);
 		}
 
 		// search field
 		panel( SEARCH_X, SEARCH_Y, SEARCH_W, SEARCH_H, 9, C_SEARCH_BG, C_SEARCH_BORDER);
-		searchIcon( SEARCH_X + 12, SEARCH_Y + 10, C_SEARCH_ICON);
-		spr(DeathlyAtlas.SPR_SEARCH, 673, 28);
+		searchIcon( SEARCH_X + 12, SEARCH_Y + 8, C_SEARCH_ICON);
+		spr(DeathlyAtlas.SPR_SEARCH, 596, 25);
 
 		// view buttons
 		boolean hov1 = inside(mx, my, VIEW_X1, VIEW_Y, 24, 24);
@@ -501,9 +501,9 @@ public class DeathlyClientGui extends Screen {
 	}
 
 	private void pill() {
-		int w = Math.round(DeathlyAtlas.RECTS[DeathlyAtlas.SPR_PILL][2] / 2f) + 24;
-		rr( 219, 73, w, 24, 12, C_CATEGORY);
-		spr(DeathlyAtlas.SPR_PILL, 231, 78);
+		int w = Math.round(DeathlyAtlas.RECTS[DeathlyAtlas.SPR_PILL][2] / 2f) + 20;
+		rr(191, 64, w, 21, 11, C_CATEGORY);
+		spr(DeathlyAtlas.SPR_PILL, 202, 69);
 	}
 
 	private void drawCard(int y, boolean on, boolean hov, int idx) {
@@ -512,31 +512,15 @@ public class DeathlyClientGui extends Screen {
 		rrCut( CARD_X, y, CARD_W, CARD_H, 11, border, WIN_H);
 		rrCut( CARD_X + 1, y + 1, CARD_W - 2, CARD_H - 2, 10, bg, WIN_H);
 		if (on) {
-			rr(CARD_X - 4, y + 8, 7, 42, 3, C_BAR_GLOW);
-			rr(CARD_X - 1, y + 9, 2, 40, 1, C_ACCENT_BAR);
+			rr(CARD_X - 4, y + 6, 7, 38, 3, C_BAR_GLOW);
+			rr(CARD_X - 1, y + 7, 2, 36, 1, C_ACCENT_BAR);
 		}
-		spr(DeathlyAtlas.SPR_CARD_TITLE_0 + idx, 233, y + 13);
-		if (CARD_DESC[idx].length() > 0 && y + 44 <= WIN_H) {
-			spr(DeathlyAtlas.SPR_CARD_DESC_0 + idx, 233, y + 33);
+		spr(DeathlyAtlas.SPR_CARD_TITLE_0 + idx, 203, y + 11);
+		if (CARD_DESC[idx].length() > 0 && y + 38 <= WIN_H) {
+			spr(DeathlyAtlas.SPR_CARD_DESC_0 + idx, 203, y + 29);
 		}
-		chevron( CARD_X + CARD_W - 14 - 32 - 12 - 13, y + 22, C_CHEVRON);
+		chevron( CARD_X + CARD_W - 12 - 32 - 12 - 13, y + 19, C_CHEVRON);
 		toggle( CARD_X + CARD_W - 14 - 32, y + 19, on);
-	}
-
-	private void glow() {
-		int cx = width / 2;
-		int cy = (int) (height * 0.46f);
-		int rx = (int) (width * 0.31f);
-		int ry = (int) (height * 0.29f);
-		for (int layer = 0; layer < 3; layer++) {
-			float f = 1f - layer * 0.34f;
-			int erx = (int) (rx * f), ery = (int) (ry * f);
-			if (ery <= 0 || erx <= 0) continue;
-			for (int dy = -ery; dy <= ery; dy++) {
-				int half = (int) (erx * Math.sqrt(Math.max(0f, 1f - (float) (dy * dy) / (float) (ery * ery))));
-				if (half > 0) rect(cx - half, cy + dy, cx + half, cy + dy + 1, C_GLOW);
-			}
-		}
 	}
 
 	@Override
@@ -545,8 +529,6 @@ public class DeathlyClientGui extends Screen {
 		float ox = originX(), oy = originY();
 		int mx = (int) ((mouseX - ox) / s);
 		int my = (int) ((mouseY - oy) / s);
-		rect(0, 0, width, height, C_DESKTOP);
-		glow();
 		GL11.glPushMatrix();
 		GL11.glTranslatef(ox, oy, 0f);
 		GL11.glScalef(s, s, 1f);
