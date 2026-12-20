@@ -19,6 +19,7 @@ public class DeathlyClientGui extends Screen {
 	private static final int C_APP = 0xFF090A19;
 	private static final int C_APP_BORDER = 0xFF221F38;
 	private static final int C_SHADOW = 0x40040310;
+	private static final int C_APP_GLOW = 0x149573FF;
 	private static final int C_SIDEBAR = 0xFF101226;
 	private static final int C_SIDEBAR_BORDER = 0xFF252740;
 	private static final int C_CONTENT = 0xFF0B0D20;
@@ -68,16 +69,17 @@ public class DeathlyClientGui extends Screen {
 	private static final int C_BUTTON_BG = 0xFF141528;
 	private static final int C_BUTTON_HOVER = 0xFF181A2C;
 
-	private static final int WIN_W = 800, WIN_H = 506;
-	private static final int NAV_X = 22, NAV_W = 144, NAV_H = 29;
-	private static final int[] NAV_Y = {80, 112, 143, 175, 206, 238, 312, 343, 375, 406, 438};
+	private static final int WIN_W = 953, WIN_H = 615;
+	private static final int WX = 19, WY = 18, WW = 915, WH = 580;
+	private static final int NAV_X = 44, NAV_W = 165, NAV_H = 33;
+	private static final int[] NAV_Y = {110, 146, 182, 218, 254, 290, 381, 417, 453, 489, 525};
 	private static final String[] NAV = {
 		"Combat", "Mace", "Misc", "Movement", "Spear", "Visual",
 		"Settings", "Theme", "Configs", "Socials", "Keybinds"
 	};
 	private static final String[] NAV_COUNT = {"35", "12", "25", "11", "4", "24", null, null, null, null, null};
 	private static final int COMBAT_PAGE = 0, MACE_PAGE = 1, LAST_MODULE_ROW = 5;
-	private static final int LIST_DIVIDER_Y = 282, GENERAL_HEADING_Y = 297;
+	private static final int LIST_DIVIDER_Y = 340, GENERAL_HEADING_Y = 364;
 	private static final String[] CARD_TITLE = {
 		"Elytra Wind Charge", "Key Wind Charge", "Mace Pot", "Mace Prediction",
 		"Pearl Wind Charge", "Shield Drain", "Short Wind Charge"
@@ -91,9 +93,9 @@ public class DeathlyClientGui extends Screen {
 		"Repeatedly hits a target's shield to drain its durability during mace combat",
 		""
 	};
-	private static final int CARD_X = 191, CARD_W = 596, CARD_H = 50, CARD_GAP = 11, LIST_Y = 101;
-	private static final int SEARCH_X = 560, SEARCH_Y = 16, SEARCH_W = 227, SEARCH_H = 29;
-	private static final int VIEW_X1 = 735, VIEW_X2 = 763, VIEW_Y = 53;
+	private static final int CARD_X = 238, CARD_W = 682, CARD_H = 58, CARD_GAP = 13, LIST_Y = 133, LIST_CLIP_Y = WY + WH - 1;
+	private static final int SEARCH_X = 659, SEARCH_Y = 36, SEARCH_W = 260, SEARCH_H = 33;
+	private static final int VIEW_X1 = 867, VIEW_X2 = 895, VIEW_Y = 79;
 
 
 	private int page = MACE_PAGE;
@@ -115,7 +117,7 @@ public class DeathlyClientGui extends Screen {
 	/* ---------- layout helpers ---------- */
 
 	private float scale() {
-		return Math.max(0.1f, Math.min(1f, Math.min((width - 38) / (float) WIN_W, (height - 28) / (float) WIN_H)));
+		return Math.max(0.1f, Math.min((width - 10) / (float) WIN_W, (height - 10) / (float) WIN_H));
 	}
 
 	private float originX() {
@@ -350,23 +352,24 @@ public class DeathlyClientGui extends Screen {
 	/* ---------- drawing ---------- */
 
 	private void drawAll(GuiGraphics gg, int mx, int my) {
-		// soft shadow + window
-		rr(gg,  -8, 4, WIN_W + 16, WIN_H + 16, 28, C_SHADOW);
-		rr(gg,  0, 0, WIN_W, WIN_H, 22, C_APP_BORDER);
-		rr(gg,  1, 1, WIN_W - 2, WIN_H - 2, 21, C_APP);
+		// very subtle purple ambient glow, soft shadow, window frame
+		rr(gg,  WX - 4, WY - 4, WW + 8, WH + 8, 26, C_APP_GLOW);
+		rr(gg,  WX - 3, WY + 3, WW + 6, WH + 6, 25, C_SHADOW);
+		rr(gg,  WX, WY, WW, WH, 22, C_APP_BORDER);
+		rr(gg,  WX + 1, WY + 1, WW - 2, WH - 2, 21, C_APP);
 		// main content (right corners follow the window radius)
-		rrRight(gg,  180, 1, WIN_W - 181, WIN_H - 2, 21, C_CONTENT);
+		rrRight(gg,  224, WY + 1, 709, WH - 2, 21, C_CONTENT);
 		// sidebar
-		panel(gg,  10, 10, 170, WIN_H - 20, 15, C_SIDEBAR, C_SIDEBAR_BORDER);
+		panel(gg,  29, 28, 195, WH - 20, 15, C_SIDEBAR, C_SIDEBAR_BORDER);
 
 		// brand
-		crown(gg,  24, 22, C_SEL_ICON);
-		draw(gg,  "playfair_bold_15", "Deathly ", 42, 22, C_BRAND);
-		draw(gg,  "playfair_bold_italic_15", "Client", 42 + tw("playfair_bold_15", "Deathly "), 25, C_BRAND);
-		caption(gg,  "inter_medium_8", "RELEASE", 42, 38, C_RELEASE, 2f);
+		crown(gg,  46, 43, C_SEL_ICON);
+		draw(gg,  "playfair_bold_15", "Deathly ", 67, 43, C_BRAND);
+		draw(gg,  "playfair_bold_italic_15", "Client", 67 + tw("playfair_bold_15", "Deathly "), 46, C_BRAND);
+		caption(gg,  "inter_medium_8", "RELEASE", 67, 62, C_RELEASE, 2f);
 
 		// navigation
-		caption(gg,  "inter_medium_9", "MODULES", 30, 65, C_MUTED, 1.2f);
+		caption(gg,  "inter_medium_9", "MODULES", 53, 93, C_MUTED, 1.2f);
 		for (int i = 0; i < NAV.length; i++) {
 			int y = NAV_Y[i];
 			boolean sel = i == page;
@@ -379,26 +382,26 @@ public class DeathlyClientGui extends Screen {
 			} else if (hov) {
 				rr(gg,  NAV_X, y, NAV_W, NAV_H, 8, C_NAV_HOVER);
 			}
-			icon(gg,  i, NAV_X + 8, y + 8, sel ? C_SEL_ICON : (hov ? C_NAV_HOVER_ICON : C_NAV_ICON), bg);
-			draw(gg,  "inter_medium_11", NAV[i], 50, y + 9, sel ? C_SEL_TEXT : (hov ? C_NAV_HOVER_TEXT : C_NAV_TEXT));
+			icon(gg,  i, NAV_X + 9, y + 10, sel ? C_SEL_ICON : (hov ? C_NAV_HOVER_ICON : C_NAV_ICON), bg);
+			draw(gg,  "inter_medium_11", NAV[i], 76, y + 10, sel ? C_SEL_TEXT : (hov ? C_NAV_HOVER_TEXT : C_NAV_TEXT));
 			if (NAV_COUNT[i] != null) {
 				String count = NAV_COUNT[i];
-				draw(gg,  "inter_medium_10", count, NAV_X + NAV_W - 9 - tw("inter_medium_10", count), y + 10, sel ? C_SEL_COUNT : C_COUNT);
+				draw(gg,  "inter_medium_10", count, NAV_X + NAV_W - 9 - tw("inter_medium_10", count), y + 11, sel ? C_SEL_COUNT : C_COUNT);
 			}
 			if (i == LAST_MODULE_ROW) {
-				rect(gg,  25, LIST_DIVIDER_Y, 163, LIST_DIVIDER_Y + 1, C_DIVIDER);
-				caption(gg,  "inter_medium_9", "GENERAL", 30, GENERAL_HEADING_Y, C_MUTED, 1.2f);
+				rect(gg,  48, LIST_DIVIDER_Y, 205, LIST_DIVIDER_Y + 1, C_DIVIDER);
+				caption(gg,  "inter_medium_9", "GENERAL", 53, GENERAL_HEADING_Y, C_MUTED, 1.2f);
 			}
 		}
 
 		// header
 		if (page == MACE_PAGE) {
 			title(gg,  "Mace", "Modules");
-			draw(gg,  "inter_regular_10", "12 modules \u00B7 2 enabled", 191, 41, C_SECONDARY);
+			draw(gg,  "inter_regular_10", "12 modules \u00B7 2 enabled", 238, 65, C_SECONDARY);
 			pill(gg,  "Gamemodes");
 		} else if (page == COMBAT_PAGE) {
 			title(gg,  "Combat", "Modules");
-			draw(gg,  "inter_regular_10", "0 modules \u00B7 0 enabled", 191, 41, C_SECONDARY);
+			draw(gg,  "inter_regular_10", "0 modules \u00B7 0 enabled", 238, 65, C_SECONDARY);
 			pill(gg,  "Gamemodes");
 		} else {
 			title(gg,  NAV[page], "");
@@ -406,8 +409,8 @@ public class DeathlyClientGui extends Screen {
 
 		// search field
 		panel(gg,  SEARCH_X, SEARCH_Y, SEARCH_W, SEARCH_H, 9, C_SEARCH_BG, C_SEARCH_BORDER);
-		searchIcon(gg,  SEARCH_X + 12, SEARCH_Y + 8, C_SEARCH_ICON);
-		draw(gg,  "inter_regular_10", "Search modules", 596, 25, C_PLACEHOLDER);
+		searchIcon(gg,  SEARCH_X + 11, SEARCH_Y + 9, C_SEARCH_ICON);
+		draw(gg,  "inter_regular_10", "Search modules", 692, 47, C_PLACEHOLDER);
 
 		// view buttons
 		boolean hov1 = inside(mx, my, VIEW_X1, VIEW_Y, 24, 24);
@@ -428,34 +431,34 @@ public class DeathlyClientGui extends Screen {
 
 	private void title(GuiGraphics gg, String first, String rest) {
 		if (rest.length() == 0) {
-			draw(gg,  "playfair_semibold_italic_21", first, 191, 15, C_PRIMARY);
+			draw(gg,  "playfair_semibold_italic_21", first, 238, 35, C_PRIMARY);
 			return;
 		}
-		draw(gg,  "playfair_semibold_italic_21", first, 191, 15, C_TITLE_ACCENT);
-		draw(gg,  "inter_semibold_20", rest, 191 + tw("playfair_semibold_italic_21", first) + 5, 16, C_PRIMARY);
+		draw(gg,  "playfair_semibold_italic_21", first, 238, 35, C_TITLE_ACCENT);
+		draw(gg,  "inter_semibold_20", rest, 238 + tw("playfair_semibold_italic_21", first) + 6, 36, C_PRIMARY);
 	}
 
 	private void pill(GuiGraphics gg, String label) {
-		int w = tw("inter_medium_10", label) + 20;
-		rr(gg,  191, 64, w, 21, 11, C_CATEGORY);
-		draw(gg,  "inter_medium_10", label, 231, 78, C_CATEGORY_TEXT);
+		int w = tw("inter_medium_10", label) + 24;
+		rr(gg,  238, 91, w, 24, 12, C_CATEGORY);
+		draw(gg,  "inter_medium_10", label, 250, 97, C_CATEGORY_TEXT);
 	}
 
 	private void drawCard(GuiGraphics gg, int y, boolean on, boolean hov, int idx) {
 		int border = on ? C_CARD_ON_BORDER : (hov ? C_CARD_HOVER_BORDER : C_CARD_BORDER);
 		int bg = on ? C_CARD_ON : (hov ? C_CARD_HOVER : C_CARD);
-		rrCut(gg,  CARD_X, y, CARD_W, CARD_H, 11, border, WIN_H);
-		rrCut(gg,  CARD_X + 1, y + 1, CARD_W - 2, CARD_H - 2, 10, bg, WIN_H);
+		rrCut(gg,  CARD_X, y, CARD_W, CARD_H, 11, border, LIST_CLIP_Y);
+		rrCut(gg,  CARD_X + 1, y + 1, CARD_W - 2, CARD_H - 2, 10, bg, LIST_CLIP_Y);
 		if (on) {
-			rr(gg, CARD_X - 4, y + 6, 7, 38, 3, C_BAR_GLOW);
-			rr(gg, CARD_X - 1, y + 7, 2, 36, 1, C_ACCENT_BAR);
+			rr(gg, CARD_X - 4, y + 7, 7, 44, 3, C_BAR_GLOW);
+			rr(gg, CARD_X - 1, y + 9, 2, 40, 1, C_ACCENT_BAR);
 		}
-		draw(gg,  "inter_semibold_13", CARD_TITLE[idx], 203, y + 11, C_PRIMARY);
-		if (CARD_DESC[idx].length() > 0 && y + 38 <= WIN_H) {
-			draw(gg,  "inter_regular_9", CARD_DESC[idx], 203, y + 29, C_DESC);
+		draw(gg,  "inter_semibold_13", CARD_TITLE[idx], CARD_X + 14, y + 14, C_PRIMARY);
+		if (CARD_DESC[idx].length() > 0 && y + 46 <= LIST_CLIP_Y) {
+			draw(gg,  "inter_regular_9", CARD_DESC[idx], CARD_X + 14, y + 34, C_DESC);
 		}
-		chevron(gg,  CARD_X + CARD_W - 12 - 32 - 12 - 13, y + 19, C_CHEVRON);
-		toggle(gg,  CARD_X + CARD_W - 14 - 32, y + 19, on);
+		chevron(gg,  CARD_X + CARD_W - 14 - 32 - 3 - 13, y + 22, C_CHEVRON);
+		toggle(gg,  CARD_X + CARD_W - 14 - 32, y + 20, on);
 	}
 
 	@Override
@@ -487,8 +490,9 @@ public class DeathlyClientGui extends Screen {
 		}
 		boolean onSearch = inside(dx, dy, SEARCH_X, SEARCH_Y, SEARCH_W, SEARCH_H);
 		boolean onViews = inside(dx, dy, VIEW_X1, VIEW_Y, 52, 24);
-		boolean onCard = page == MACE_PAGE && dy >= LIST_Y && dx >= CARD_X && dx < CARD_X + CARD_W;
-		boolean dragRegion = (dx < 205 && dy >= 10 && dy < 570) || (dx >= 205 && dy < LIST_Y - 4);
+		boolean onCard = page == MACE_PAGE && dy >= LIST_Y && dy < LIST_CLIP_Y && dx >= CARD_X && dx < CARD_X + CARD_W;
+		boolean inWin = dx >= WX && dx < WX + WW && dy >= WY && dy < WY + WH;
+		boolean dragRegion = inWin && ((dx < 224 && dy >= 28 && dy < 588) || (dx >= 224 && dy < LIST_Y - 4));
 		if (dragRegion && !onSearch && !onViews && !onCard) {
 			dragging = true;
 			dragMouseX = mouseX;
